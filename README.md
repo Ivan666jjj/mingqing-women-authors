@@ -16,7 +16,7 @@
 | `b` / `dd` | 生年 / 卒年（仅年，未知为 null） |
 | `p` / `pl` | 今属省级政区 / 籍贯原文 |
 | `x` / `y` | 经度 / 纬度（WGS84） |
-| `gs` | 坐标来源：`self` 本人出生地、`father` 父之出生地、`spouse` 夫之出生地、`desc` 简介「今某地」 |
+| `gs` | 坐标来源：`self` Wikidata 本人出生地、`cbdb` CBDB 本人籍贯、`father`/`spouse` Wikidata 父/夫出生地、`cbdb_father`/`cbdb_spouse` CBDB 父/夫籍贯、`desc` 简介「今某地」 |
 | `f` / `fq` | 父名 / 父 QID |
 | `sx` / `sq` | 夫名 / 夫 QID |
 | `w` | 作品题名（多部以「；」分隔） |
@@ -31,19 +31,47 @@
 |---|---|---|
 | 夫 | 2,163 | 66.2% |
 | 父 | 1,192 | 36.5% |
-| 生年 | 618 | 18.9% |
-| 卒年 | 615 | 18.8% |
-| 省份 | 298 | 9.1% |
-| 坐标 | 204 | 6.2% |
+| 生年 | 622 | 19.0% |
+| 卒年 | 618 | 18.9% |
+| 可知省份（含推定） | 1,245 | 38.1% |
+| 坐标（含推定） | 1,182 | 36.2% |
+| 坐标（本人籍贯） | 628 | 19.2% |
 | 作品题名 | 158 | 4.8% |
 
 ### 本次补充（相对原始包）
 
-1. **父/夫出生地回填**：对无坐标者，取其父（优先）或夫的 Wikidata 出生地，回填 63 人；页面标注「父籍推定 / 夫籍推定」。
-2. **简介地名**：从简介「今湖南溆浦」一类表述中补出 95 人的今属省（无坐标，仅用于省级统计）。
-3. 省级可定位人数由 140 增至 **298**（4.3% → 9.1%）。
+关键发现：本库 98.9% 的记录（3,235 / 3,269）在 Wikidata 上带 **CBDB 人物 ID（P497）**，可与哈佛 CBDB 直接一一对应，无需中文名匹配。
 
-> 地图上的空白是来源的结构性偏差，不是漏采。Wikidata 对清代女性的出生地记载极稀疏；正式库需接入 CBDB 的籍贯字段与 McGill《明清妇女著作》著录（需机构入口）。
+1. **CBDB 本人籍贯**：JOIN `BIOG_ADDR_DATA`（`c_addr_type = 1`）取籍贯与坐标，新增 487 人，本人坐标达 **628 人（19.2%）**。
+2. **CBDB 父/夫籍贯推定**：通过 `KIN_DATA`（父 = code 75，夫 = 134）取男性亲属籍贯，新增 511 人，合计 **1,182 人（36.2%）**。推定点在页面上是**空心圈**，可一键关闭，不与本人籍贯混算。
+3. **Wikidata 父/夫出生地**：为无 CBDB 记录者补 43 人。
+4. **简介地名**：从「今湖南溆浦」一类表述补出 64 人的今属省（无坐标）。
+5. 可知今属省份由 140 增至 **1,245**（4.3% → 38.1%，含推定）。
+
+> 仍缺的部分是来源的结构性偏差：CBDB 收录女性 59,117 人，其中有籍贯者仅 10,438 人。地图上的空白不是漏采；著作题名（4.8%）需 MHDB 授权。
+
+### CBDB 接入方法（可复现）
+
+```sql
+-- 1) 导入 Wikidata → CBDB 对照（3235 个 QID）
+CREATE TABLE wdmap(qid TEXT, cbdbid TEXT);
+-- cbdbid 带前导零，比较时必须 CAST(... AS INTEGER)
+-- 2) 本人籍贯 + 坐标
+SELECT m.qid, c.c_name_chn, c.x_coord, c.y_coord
+FROM wdmap m
+JOIN BIOG_ADDR_DATA a ON a.c_personid = CAST(m.cbdbid AS INTEGER) AND a.c_addr_type = 1
+JOIN ADDR_CODES c ON c.c_addr_id = a.c_addr_id
+WHERE c.x_coord <> 0;
+-- 3) 父/夫籍贯推定（code 75 = 父，134 = 丈夫）
+SELECT m.qid, k.c_kin_code, c.c_name_chn, c.x_coord, c.y_coord
+FROM wdmap m
+JOIN KIN_DATA k ON k.c_personid = CAST(m.cbdbid AS INTEGER) AND k.c_kin_code IN (75,134)
+JOIN BIOG_ADDR_DATA a ON a.c_personid = k.c_kin_id AND a.c_addr_type = 1
+JOIN ADDR_CODES c ON c.c_addr_id = a.c_addr_id AND c.x_coord <> 0;
+```
+
+CBDB 下载：`https://hf-mirror.com/datasets/cbdb/cbdb-sqlite/resolve/main/latest.zip`（133 MB，解压 547 MB）；
+备用：Harvard Dataverse `doi:10.7910/DVN/PAGGQS`。哈佛原站与 huggingface.co 在本机网络下不可达。
 
 ## 检索口径
 
@@ -82,7 +110,8 @@ data/provinces.geojson     省级底图
 
 ## 许可与引用
 
-- 人物数据：Wikidata，CC0。
+- 人物数据：Wikidata，**CC0**；CBDB 派生字段（籍贯、亲属、生卒）来自 CBDB，**CC BY-NC-SA 4.0**（非商业、相同方式共享）。
+- 因此本数据集的合并版本按 **CC BY-NC-SA 4.0** 提供；仅 Wikidata 的原始字段仍为 CC0。
 - 底图：Natural Earth，公有领域。
 - 页面代码：可自由修改、复用。
 
