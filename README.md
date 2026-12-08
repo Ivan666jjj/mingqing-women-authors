@@ -93,9 +93,15 @@ CBDB 下载：`https://hf-mirror.com/datasets/cbdb/cbdb-sqlite/resolve/main/late
 - 详情卡：同父姊妹/同夫快捷入口、坐标来源徽标、复制链接、关闭。
 - 家族群：同一 `father_qid` 的作者归为「同父姊妹群」（131 组、309 人）；同一 `spouse_qid` 归为「同夫群」（44 组、97 人）。
 
+## 标准地图
+
+页面右上「标准地图」内置自然资源部标准地图：**中国地图 1:1000万 分省设色（无邻国），审图号 GS(2022)4312号**，自然资源部监制，含台湾岛、钓鱼岛、赤尾屿与南海诸岛（西沙/中沙/南沙、曾母暗沙、九段线）附图。图片未作任何改动（`maps/standard_china_GS2022-4312.jpg`，2000 px 高，277 KB）；直接使用须标注审图号。
+
+来源：[自然资源部标准地图服务](https://bzdt.ch.mnr.gov.cn/)（“中国全图”分类，2022 年版）。原始 JPG（5,825×7,248，7.5 MB）与 EPS（22 MB）保存在本地交付目录，未入库。
+
 ## 底图与边界声明
 
-底图为 [Natural Earth](https://www.naturalearthdata.com/) 1:50m Admin-1 派生（**公有领域**），34 个省级单元，经 mapshaper 拓扑简化至约 106 KB。
+交互视图的底图为 [Natural Earth](https://www.naturalearthdata.com/) 1:50m Admin-1 派生（**公有领域**），34 个省级单元，经 mapshaper 拓扑简化至约 106 KB；**合规参照以页面内置的标准地图为准**。
 
 **该底图按国际通行的 Natural Earth 数据绘制：藏南按印度主张、且不含南海诸岛与九段线，仅作示意，不作国界依据。** 正式发表或公开出版须改用[自然资源部标准地图服务](https://bzdt.ch.mnr.gov.cn/)带审图号的底图（改动即需送审），或 CHGIS 历史政区。
 
