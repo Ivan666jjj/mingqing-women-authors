@@ -396,20 +396,21 @@ function drawMap(){
     const p = document.createElementNS('http://www.w3.org/2000/svg','path');
     p.setAttribute('d', pathOf(v.f.geometry));
     p.setAttribute('class','prov'+(state.prov && base(state.prov)===k ? ' sel':''));
-    const idx = v.count===0?0:Math.min(5, 1+Math.floor(Math.log2(v.count)));
+    const cnt = state.proxy ? v.countAll : v.count;
+    const idx = cnt===0?0:Math.min(5, 1+Math.floor(Math.log2(cnt)));
     p.setAttribute('fill', RAMP[idx]);
     p.setAttribute('stroke-width', (0.9*vs).toFixed(2));
     p.dataset.k = k; p.tabIndex = 0; p.setAttribute('role','button');
     p.setAttribute('aria-label', v.name + (v.count? '，'+v.count+' 位作者':'，暂无定籍作者'));
     p.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); if(dragMoved) return; selectProv(k); } });
     p.addEventListener('mousemove', ev=>{
-      showTip(ev, `<b>${v.name}</b><br>本人籍贯 ${v.count} 人` + (v.countAll>v.count? `（含推定 ${v.countAll}）`:''));
+      showTip(ev, `<b>${v.name}</b><br>本人籍贯 ${v.count} 人` + (state.proxy && v.countAll>v.count? `（含推定 ${v.countAll}）`:''));
     });
     p.addEventListener('mouseleave', hideTip);
     p.addEventListener('click', ()=>{ if(dragMoved) return; selectProv(k); });
     gProv.appendChild(p);
     if(state.showLabels && v.f.properties.center && v.f.properties.center.length===2
-        && v.count >= (geoW<620?15:3) && placed.length < (geoW<620?4:16)){
+        && (state.proxy?v.countAll:v.count) >= (geoW<620?15:3) && placed.length < (geoW<620?4:16)){
       let [x,y] = proj(v.f.properties.center[0], v.f.properties.center[1]);
       const txt = v.name.replace(/(省|市|自治区|特别行政区|壮族|回族|维吾尔)/g,'');
       const OFF={'北京':[4,-13],'天津':[13,3],'上海':[12,2],'河北':[-8,15],'河南':[-10,12],
@@ -581,6 +582,7 @@ function filtered(){
   return A.filter(a=>{
     if(state.dyn && a.d!==state.dyn) return false;
     if(state.prov && a.p!==state.prov) return false;
+    if(state.prov && !state.proxy && PROXY_GS.includes(a.gs||'')) return false;
     if(state.dec!=null && !(a.b!=null && a.b>=state.dec && a.b<state.dec+10)) return false;
     if(state.cluster && !state.cluster.includes(a.q)) return false;
     if(q && !((a.n||'').toLowerCase().includes(q) || (a.w||'').toLowerCase().includes(q) || (a.t||'').toLowerCase().includes(q) || (a.s||'').includes(q))) return false;
@@ -826,12 +828,13 @@ function selectProv(k){
 }
 function renderProvChips(){
   const box = $('#provChips'); box.innerHTML='';
-  const top = [...pmap.values()].filter(v=>v.count>0).sort((a,b)=>b.count-a.count);
+  const val = v => state.proxy ? v.countAll : v.count;
+  const top = [...pmap.values()].filter(v=>val(v)>0).sort((a,b)=>val(b)-val(a));
   top.forEach(v=>{
     const b=el('button','chip'); b.type='button';
     b.setAttribute('aria-pressed', state.prov===v.name?'true':'false');
     b.append(document.createTextNode(v.name.replace(/(省|市|壮族自治区|回族自治区|维吾尔自治区|自治区|特别行政区)$/,'')));
-    const n=el('span','n',String(v.count)); b.append(n);
+    const n=el('span','n',String(val(v))); b.append(n);
     b.addEventListener('click',()=>{ state.prov = state.prov===v.name?'':v.name; state.visible=250; renderProvChips(); renderList(); drawMap(); });
     box.append(b);
   });
@@ -970,7 +973,7 @@ document.querySelectorAll('[data-cl]').forEach(b=>{
 $('#q').addEventListener('input', e=>{ state.q=e.target.value; state.visible=250; renderList(); });
 $('#btnLabels').addEventListener('click',e=>{ state.showLabels=!state.showLabels; e.currentTarget.setAttribute('aria-pressed',state.showLabels); drawMap(); });
 $('#btnPoints').addEventListener('click',e=>{ state.showPoints=!state.showPoints; e.currentTarget.setAttribute('aria-pressed',state.showPoints); drawMap(); });
-$('#btnProxy').addEventListener('click',e=>{ state.proxy=!state.proxy; e.currentTarget.setAttribute('aria-pressed',state.proxy); drawMap(); });
+$('#btnProxy').addEventListener('click',e=>{ state.proxy=!state.proxy; e.currentTarget.setAttribute('aria-pressed',state.proxy); renderProvChips(); renderList(); drawMap(); });
 
 /* ---------- kpis ---------- */
 function renderKpis(){
