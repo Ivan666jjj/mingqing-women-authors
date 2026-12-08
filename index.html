@@ -283,6 +283,7 @@ footer{position:fixed;left:0;right:0;bottom:0;display:none}
           <option value="hb">华北</option>
           <option value="hn">华南</option>
           <option value="xn">西南</option>
+          <option value="custom" hidden>当前范围</option>
         </select>
       </div>
       <div class="legend">
@@ -728,6 +729,7 @@ function fitToGroup(members){
   if(w/h<aspect){ const nw=h*aspect; x0-=(nw-w)/2; w=nw; } else { const nh=w/aspect; y0-=(nh-h)/2; h=nh; }
   x0=Math.max(0,Math.min(fullBox.w-w,x0)); y0=Math.max(0,Math.min(fullBox.h-h,y0));
   viewRect={x:x0,y:y0,w:Math.min(w,fullBox.w),h:Math.min(h,fullBox.h)};
+  const vs2=document.querySelector('#viewSel'); if(vs2) vs2.value='custom';
   drawMap();
 }
 
