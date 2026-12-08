@@ -265,6 +265,13 @@ footer{position:fixed;left:0;right:0;bottom:0;display:none}
       <div class="bars" id="covBars"></div>
       <p class="note"><b>本次补充：</b>用父/夫的出生地为 63 人回填了坐标（标注「父籍推定」「夫籍推定」）；从简介「今某地」为 95 人补出省份。合计可定位省份从 140 人增至 <b>298</b> 人（9.1%）。</p>
       <p class="note"><b>为什么地图上点少：</b>Wikidata 的出生地字段对清代女性极其稀疏，这是来源的结构性偏差，不是本项目漏采。正式库需接入 <a href="https://projects.iq.harvard.edu/cbdb" target="_blank" rel="noopener">CBDB</a> 的籍贯字段与 <a href="https://digital.library.mcgill.ca/mingqing/" target="_blank" rel="noopener">McGill《明清妇女著作》</a>著录。</p>
+      <div class="row-label">可补充的数据源（二期）</div>
+      <p class="note" style="line-height:1.9">
+        · <b>CBDB</b>（哈佛中国历代人物传记资料库）：籍贯、亲属、仕宦；公开下载 SQLite/Access，约 878&nbsp;MB；本机曾因限速未完成下载。<br>
+        · <b>McGill《明清妇女著作》</b>：426 种文集、5,240 位作者；机构入口与 Cloudflare 验证，需向馆方申请元数据。<br>
+        · <b>CHGIS</b>：历史政区与治所坐标；公开下载，用于把「苏州府」这类地名规范化到今属省。<br>
+        · <b>Wikidata 扩容</b>：可加 P19 出生地、P1343 著作、P40 子女；但清代女性出生地本身极稀疏，收益有限。
+      </p>
       <div class="row-label">检索口径</div>
       <p class="note" style="font-family:ui-monospace,Menlo,monospace;font-size:10.5px;line-height:1.7;background:#f1ebdd;padding:8px 10px;border:1px solid var(--line)">?p wdt:P31 wd:Q5（人）; P21 wd:Q6581072（女）;<br>P106 ∈ {诗人 Q49757, 作家 Q36180};<br>P27 ∈ {明 Q9903, 清 Q8733}</p>
       <p class="note"><b>数据质量提醒：</b>卒年有 29 人晚于 1912 年（最大 2016），疑为 Wikidata 录入错误，未剔除；时间轴只用生年，避免把民国以后的数据混入。</p>
