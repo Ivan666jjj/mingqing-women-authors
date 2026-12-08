@@ -242,7 +242,8 @@ footer{position:fixed;left:0;right:0;bottom:0;display:none}
         <span style="display:flex;gap:8px;align-items:center"><span id="subset"></span>
         <select id="sortSel" title="排序" style="border:1px solid var(--line);background:var(--white);font:inherit;font-size:11px;color:var(--muted);padding:2px 4px">
           <option value="name">按姓名</option><option value="birth">按生年</option>
-        </select></span></div>
+        </select>
+        <button id="exportBtn" title="导出当前筛选结果为 CSV" style="border:1px solid var(--line);background:var(--white);font:inherit;font-size:11px;color:var(--muted);padding:2px 6px;cursor:pointer">导出</button></span></div>
       <div class="list" id="list"></div>
     </div>
 
@@ -525,6 +526,17 @@ function setView(key){
 })();
 $('#viewSel').addEventListener('change', e=>setView(e.target.value));
 $('#sortSel').addEventListener('change', e=>{ state.sort=e.target.value; renderList(); });
+$('#exportBtn').addEventListener('click', ()=>{
+  const rows=filtered().slice().sort((a,b)=>a.n.localeCompare(b.n,'zh'));
+  const esc=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const head=['姓名','朝代','生年','卒年','籍贯','今属省','经度','纬度','坐标来源','父','夫','作品','Wikidata'];
+  const lines=[head.join(',')];
+  rows.forEach(a=>lines.push([a.n,a.d,a.b,a.dd,a.pl,a.p,a.x,a.y,({self:'本人',father:'父籍',spouse:'夫籍',desc:'简介'}[a.gs]||''),a.f,a.sx,a.w,a.q].map(esc).join(',')));
+  const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob); const a=document.createElement('a');
+  a.href=url; a.download='明清女性作者_筛选结果.csv'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+});
 
 /* ---------- list ---------- */
 function filtered(){
