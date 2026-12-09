@@ -473,7 +473,7 @@ body.present .mapctl button,body.present .mapctl select{font-size:12px;padding:5
         <button class="chip" data-cl="sisters" aria-pressed="true">同父姊妹群</button>
         <button class="chip" data-cl="cowives" aria-pressed="false">同夫群</button>
       </div>
-      <p class="note">同一父系（<b>father_qid</b> 相同）或同一夫（<b>spouse_qid</b> 相同）的作者自动成组。它补上了「家族」这一层：地图上有 2,464 个坐标点，而 131 个姊妹群覆盖 309 人。</p>
+      <p class="note">同一父系（<b>father_qid</b> 相同）或同一夫（<b>spouse_qid</b> 相同）的作者自动成组。它补上了「家族」这一层：地图上有 2,464 个坐标点，而 132 个姊妹群覆盖 311 人。</p>
       <div id="clusterList"></div>
     </div>
 
@@ -1315,6 +1315,8 @@ function readHash(){
   if(p.get('d')) state.dyn=p.get('d');
   if(p.get('y')) state.dec=Number(p.get('y'));
   if(p.get('q')) state.q=p.get('q');
+  if(p.get('tab')) state.pendingTab=p.get('tab');
+  if(p.get('cl')) state.pendingCluster=Number(p.get('cl'));
   if(p.get('work')) state.pendingWork=p.get('work');
 }
 
@@ -1952,6 +1954,14 @@ const mu = $('#methodUrl'); if(mu) mu.textContent = location.origin + location.p
 readHash(); renderExamples(); renderKpis(); renderGaps(); renderLegend(); renderProvChips(); renderDecChips(); renderList(); renderClusters(); renderWorks(); renderComp(); renderCov();
 drawMap(); drawTL();
 if(state.pendingWork){ const w=WORK.get(state.pendingWork); if(w){ [...document.querySelectorAll('.tabs button')].find(b=>b.dataset.tab==='works').click(); openWork(w); } }
+if(state.pendingTab){
+  const tb=[...document.querySelectorAll('.tabs button')].find(b=>b.dataset.tab===state.pendingTab);
+  if(tb) tb.click();
+  if(state.pendingTab==='clusters' && Number.isFinite(state.pendingCluster)){
+    const gs = state.cl==='sisters' ? DATA.sisters : DATA.cowives;
+    if(gs[state.pendingCluster]) openCluster(gs[state.pendingCluster]);
+  }
+}
 let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{drawMap();drawTL();},150); });
 </script>
 </body>
