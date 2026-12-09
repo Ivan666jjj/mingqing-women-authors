@@ -1,6 +1,6 @@
 # 明清女性著作数据库 · 作者—家族—地理（v0.6）
 
-《数字人文与历史研究》2026 秋 A 类课程项目。把 **4,663 位**明代、清代女性作者的分布、家族群、生卒时间与 **4,271 部**著作做成一张可交互的网页：省级分布、坐标点、家族群、生年时间轴与著作索引联动；单文件、无外部依赖，可离线打开。
+《数字人文与历史研究》2026 秋 A 类课程项目。把 **4,663 位**明代、清代女性作者的分布、家族群、生卒时间与 **4,271 部**著作做成一张可交互的网页：省级分布、坐标点、家族群、生年时间轴与著作索引联动；页面数据外置在 `data/`（jsDelivr 优先、本地回退），整目录可离线打开。
 
 - 在线页面：<https://ivan666jjj.github.io/mingqing-women-authors/>
 - 一分钟演示：<https://ivan666jjj.github.io/mingqing-women-authors/demo.mp4>（也嵌在 PPT 第 31 页）
@@ -123,7 +123,11 @@ CBDB 下载：`https://hf-mirror.com/datasets/cbdb/cbdb-sqlite/resolve/main/late
 ## 目录
 
 ```
-index.html                 单文件页面（数据内联）
+index.html                 页面（数据外置）
+data/mq-payload.json       作者/著作载荷
+data/mq-geo.json           省级底图
+data/mq-spell.json         拼音索引
+data/mq-t2s.json           简繁映射
 data/authors.json          作者数据
 data/stats.json            统计
 data/provinces.geojson     省级底图
