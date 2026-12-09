@@ -3,6 +3,7 @@
 《数字人文与历史研究》2026 秋 A 类课程项目。把 **4,663 位**明代、清代女性作者的分布、家族群、生卒时间与 **4,271 部**著作做成一张可交互的网页：省级分布、坐标点、家族群、生年时间轴与著作索引联动；单文件、无外部依赖，可离线打开。
 
 - 在线页面：<https://ivan666jjj.github.io/mingqing-women-authors/>
+- 一分钟演示：<https://ivan666jjj.github.io/mingqing-women-authors/demo.mp4>（也嵌在 PPT 第 31 页）
 - 数据规模：4,663 人（明 503 / 清 4,160）· 4,271 部 · 2,464 个坐标
 - 构成：Wikidata 原抽样 3,269 人 + CBDB 有著作增补 1,394 人
 - 来源：Wikidata（CC0）+ CBDB（CC BY-NC-SA 4.0）
