@@ -1755,10 +1755,10 @@ function openWork(w){
   if(w.src==='cbdb'){
     addRow('来源','CBDB 著录 · 文本 ID '+w.q.slice(1)+(w.role==='unknown'?'（角色未詳）':'（撰著者）'));
   } else {
-    addRow('Wikidata',null,(()=>{ const a=el('a','',' '+w.q+' ↗'); a.href='https://www.wikidata.org/wiki/'+w.q; a.target='_blank'; a.rel='noopener'; return a; })());
+    addRow('Wikidata',null,(()=>{ const a=el('a','',' Wikidata ↗'); a.href='https://www.wikidata.org/wiki/'+w.q; a.target='_blank'; a.rel='noopener'; return a; })());
   }
   frag.append(dl);
-  frag.append(el('div','desc', w.src==='cbdb' ? '此条来自 CBDB 的著述记录（BIOG_TEXT_DATA）。角色未詳者按题名归入其著作，卷数、版本、刊年、藏地仍需回查原书。' : '作品与作者按 Wikidata P800（作品）—P50（作者）关系绑定。卷数、版本、刊年、藏地尚未著录。'));
+  frag.append(el('div','desc', w.src==='cbdb' ? '此条来自 CBDB 的著述记录；角色未詳者按题名归入其著作，卷数、版本、刊年、藏地仍需回查原书。' : '作品与作者双向绑定：人物卡里的书名可点开，著作卡里的作者可点回。卷数、版本、刊年、藏地待补。'));
   const acts=el('div','acts');
   const cp=el('button','linkbtn','复制链接');
   cp.addEventListener('click',()=>copyText(location.origin+location.pathname+'#work='+encodeURIComponent(w.q), '链接已复制'));
