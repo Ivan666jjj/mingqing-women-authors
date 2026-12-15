@@ -1535,3 +1535,5 @@ if(state.pendingTab){
   }
 }
 let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{drawMap();drawTL(); if(document.body.classList.contains('assoc-mode')) renderAssoc();},150); });
+
+{ const _boot = document.getElementById('boot'); if (_boot) _boot.hidden = true; }
