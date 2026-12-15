@@ -716,6 +716,13 @@ body.assoc-mode .assocview{display:flex}
   body.assoc-mode #center{height:64vh}
   .assoc-legend{gap:10px;font-size:9px}
 }
+
+#boot{position:fixed;left:50%;bottom:12%;transform:translateX(-50%);z-index:99;display:flex;align-items:center;gap:8px;
+ padding:8px 16px;border-radius:999px;background:var(--glass2);border:1px solid var(--glass-b);
+ color:var(--muted);font-size:12.5px;backdrop-filter:blur(10px);box-shadow:var(--shadow);pointer-events:none;white-space:nowrap}
+#boot::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:bspin .8s linear infinite}
+@keyframes bspin{to{transform:rotate(360deg)}}
+#boot[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -924,7 +931,7 @@ body.assoc-mode .assocview{display:flex}
 <div class="modal" id="stdModal" aria-hidden="true" role="dialog" aria-label="标准地图">
   <div class="modal-box">
     <button class="modal-close" id="stdClose" title="关闭">×</button>
-    <img id="stdImg" src="maps/standard_china_GS2022-4312.jpg" alt="中国标准地图（分省设色，含台湾岛与南海诸岛附图）">
+    <img id="stdImg" src="maps/standard_china_GS2022-4312.jpg" loading="lazy" decoding="async" alt="中国标准地图（分省设色，含台湾岛与南海诸岛附图）">
     <div class="modal-cap">
       <div><b>中国地图 1:1000万 分省设色（无邻国）</b>　审图号 <b>GS(2022)4312号</b>　自然资源部监制</div>
       <div class="modal-sub"><span class="modal-note">直接使用须标注审图号；此图未作任何改动。</span>
@@ -967,6 +974,8 @@ body.assoc-mode .assocview{display:flex}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div id="boot" role="status" aria-live="polite"><span>正在载入数据（4,663 位作者）…</span></div>
 
 <script defer src="data/mq-payload.js"></script>
 <script defer src="data/mq-geo.js"></script>
