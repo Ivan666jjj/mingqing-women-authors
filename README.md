@@ -140,6 +140,7 @@ maps/standard_china_GS2022-4312.jpg
 
 ## 许可与引用
 
+- 页面代码：MIT（`LICENSE`）；数据：见 `LICENSE-DATA.md`（Wikidata CC0 + CBDB CC BY-NC-SA 4.0，合并数据集按同许可提供）。
 - 人物数据：Wikidata，**CC0**。
 - CBDB 派生字段（籍贯、亲属、生卒、著述）：CBDB，**CC BY-NC-SA 4.0**；合并数据集按同许可提供。
 - 底图：Natural Earth，公有领域。页面代码可自由修改、复用。
