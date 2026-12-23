@@ -541,7 +541,7 @@ function relatedPeople(a){
 }
 function citeText(a){
   const id = a.q[0]==='Q' ? 'Wikidata '+a.q : 'CBDB 人物 ID '+a.q.slice(1);
-  return '明清女性著作数据库（v0.6，2026-12-09）·「'+a.n+'」· '+id+'。'+location.origin+location.pathname+'#q='+encodeURIComponent(a.n);
+  return '明清女性作家数据库（v0.6，2026-12-09）·「'+a.n+'」· '+id+'。'+location.origin+location.pathname+'#q='+encodeURIComponent(a.n);
 }
 function openPerson(a){
   state.sel = a; state.selWork = null;
@@ -872,7 +872,7 @@ function openWork(w){
   const cp=el('button','linkbtn','复制链接');
   cp.addEventListener('click',()=>copyText(location.origin+location.pathname+'#work='+encodeURIComponent(w.q), '链接已复制'));
   const cq=el('button','linkbtn','复制引文');
-  cq.addEventListener('click',()=>copyText('明清女性著作数据库（v0.6，2026-12-09）· 著作「'+w.t+'」· 作者 '+w.authors.map(a=>a.n).join('、')+'。'+location.origin+location.pathname+'#work='+encodeURIComponent(w.q), '引文已复制'));
+  cq.addEventListener('click',()=>copyText('明清女性作家数据库（v0.6，2026-12-09）· 著作「'+w.t+'」· 作者 '+w.authors.map(a=>a.n).join('、')+'。'+location.origin+location.pathname+'#work='+encodeURIComponent(w.q), '引文已复制'));
   const first=byQ(w.authors[0]?.q);
   if(first){ const b=el('button','linkbtn','查看作者'); b.addEventListener('click',()=>openPerson(first)); acts.append(b); }
   acts.append(cp, cq); frag.append(acts);
