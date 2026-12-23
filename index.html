@@ -1531,7 +1531,7 @@ function relatedPeople(a){
   out.sort((u,v)=>v.sc-u.sc || u.x.n.localeCompare(v.x.n,'zh'));
   return out.slice(0,3);
 }
-const SITE = {}; SITE.published = true; SITE.url = 'https://ivan666jjj.github.io/mingqing-women-authors/'; /* 发布且在线版统一后把 SITE.published 设为 true 即一键切换公开 URL；现在 false → 相对文件名，不泄露本机路径 */
+const SITE = {}; SITE.published = true; SITE.url = 'https://mingqing-women-authors.pages.dev/'; /* 发布且在线版统一后把 SITE.published 设为 true 即一键切换公开 URL；现在 false → 相对文件名，不泄露本机路径 */
 function pageUrl(){ if(SITE.published){ const u=SITE.url.split('#')[0]; return (u.endsWith('/')||/\.html?$/i.test(u)) ? u : u+'/'; } const f = decodeURI((location.pathname.split('/').pop())||''); return f || 'index.html'; }
 function personUrl(a){ return pageUrl()+'#id='+encodeURIComponent(a.q); }
 function citeText(a){
